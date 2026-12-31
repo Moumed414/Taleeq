@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تعلّم الألمانية في TaleeQ من A1 إلى B2، واختبر مستواك وسجّل في دورتك.">
+  <meta name="theme-color" content="#120923">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('taleeq-theme') === 'light' ? 'light' : 'dark'; } catch {}
+  </script>
+  <title>TaleeQ | تعلّم الألمانية</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/redesign.css">
+</head>
+<body>
+  <a class="skip" href="#main">انتقل إلى المحتوى</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="TaleeQ الرئيسية">
+        <img src="assets/logo/owl-mark.png" alt="" width="46" height="46">
+        <span class="brand-text"><strong dir="ltr">TaleeQ</strong><small>مدرسة اللغة الألمانية</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">القائمة</button>
+      <nav id="navigation" aria-label="القائمة الرئيسية">
+        <a href="#levels">المستويات</a><a href="#methodology">طريقة التدريس</a><a href="#pricing">الأسعار</a><a href="#faq">الأسئلة</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تفعيل الوضع الفاتح">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9 9 0 1 0 11.7 11.7Z"/></svg>
+        </button>
+        <a class="button header-cta" href="#registration">سجّل الآن</a>
+      </div>
+    </div>
+  </header>
+  <div class="journey-progress" aria-hidden="true"><span></span></div>
+  <main id="main">
+    <section id="home" class="cinema-hero">
+      <div class="container cinema-hero-grid">
+        <div class="cinema-hero-copy">
+          <p class="cinema-german" lang="de" dir="ltr">Deine Reise beginnt hier.</p>
+          <h1>تعلّم الألمانية <span>من <bdi>A1</bdi> إلى <bdi>B2</bdi></span></h1>
+          <p class="cinema-intro">دروس بالعربية تأخذك خطوة بخطوة من أول كلمة إلى التواصل بثقة.</p>
+          <div class="hero-actions">
+            <a class="button" href="#registration">سجّل الآن</a>
+            <a class="button secondary" href="#placement">اختبر مستواك</a>
+          </div>
+          <div class="facts-row"><span>حصتان أسبوعياً</span><span>ساعتان لكل حصة</span><span>أربعة مستويات</span></div>
+        </div>
+        <div class="cinema-stage hero-stage" aria-hidden="true">
+          <div class="stage-fallback"><img src="assets/images/cody.svg" alt=""></div>
+          <span class="word-chip" lang="de" dir="ltr">Hallo</span>
+          <span class="word-chip" lang="de" dir="ltr">Danke</span>
+          <span class="word-chip" lang="de" dir="ltr">Deutsch</span>
+        </div>
+      </div>
+    </section>
+    <section id="levels" class="section syllabus">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">01 / المسار التعليمي</p><h2>مسار المستويات</h2><p>أربع مراحل واضحة. اختر نقطة البداية المناسبة لك.</p></div>
+        <div id="level-list" class="level-list"></div>
+      </div>
+    </section>
+    <section id="placement" class="section placement-section">
+      <div class="container placement-grid">
+        <div class="cody-intro"><p class="eyebrow">اختبار المستوى</p><h2>لا تعرف مستواك؟</h2>
+          <p>12 سؤالاً في القراءة والقواعد تساعدك على اختيار مستوى البداية. النتيجة تقديرية ولا تُعدّ شهادة.</p>
+          <img src="assets/images/cody.svg" width="180" height="180" alt="مساعد TaleeQ" loading="lazy">
+        </div>
+        <div id="placement-quiz" class="quiz-panel" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="methodology" class="section methodology-section">
+      <div class="container"><div class="section-heading"><p class="eyebrow">02 / داخل الدرس</p><h2>طريقة التدريس</h2><p>من فهم القاعدة إلى استخدامها في الحوار.</p></div>
+        <div class="method-layout">
+          <ol id="method-list" class="method-list"></ol>
+          <div class="method-visual" aria-hidden="true"><div class="method-poster"></div><div class="method-model"></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="teachers" class="section teachers-section">
+      <div class="container"><div class="section-heading"><p class="eyebrow">03 / المدرّس</p><h2>تعرّف على المدرّس</h2></div>
+        <div id="teacher-list" class="teacher-list"></div>
+      </div>
+    </section>
+    <section id="exams" class="section exams-section">
+      <div class="container"><div class="section-heading"><p class="eyebrow">04 / الامتحانات</p><h2>التحضير للامتحانات</h2><p>تدريب على صيغ Goethe وtelc وÖSD من A1 إلى B1. هذه الجهات مستقلة عن TaleeQ.</p></div>
+        <div id="exam-list" class="exam-list"></div>
+      </div>
+    </section>
+    <section id="pricing" class="section pricing-section">
+      <div class="container"><div class="section-heading"><p class="eyebrow">05 / الدورات</p><h2>أسعار الدورات</h2><p>تعرّف على مدة كل دورة واستفسر عن تفاصيل الرسوم.</p></div>
+        <div id="pricing-list" class="pricing-list"></div>
+      </div>
+    </section>
+    <section id="schedule" class="section schedule-section">
+      <div class="container schedule-grid"><div class="section-heading"><h2>جدول الحصص</h2>
+        <label class="schedule-filter" for="schedule-filter">تصفية حسب المستوى</label>
+        <select id="schedule-filter"><option value="">كل المستويات</option></select>
+        <p>تُؤكّد أيام الحصص وتفاصيل المجموعات عند التسجيل.</p></div>
+        <div id="slot-list" class="slot-list"></div>
+      </div>
+    </section>
+    <section id="registration" class="section registration-section">
+      <div class="container registration-grid">
+        <div><div class="section-heading"><p class="eyebrow">06 / التسجيل</p><h2>سجّل في TaleeQ</h2><p>أرسل طلبك ليتواصل معك الفريق ويؤكد التفاصيل.</p></div>
+          <ol class="steps"><li>املأ نموذج التسجيل</li><li>نتصل بك لتأكيد التفاصيل</li><li>ابدأ دورتك التعليمية</li></ol>
+          <a class="button secondary whatsapp-link" hidden>راسلنا عبر واتساب</a>
+        </div>
+        <form id="registration-form" class="form-card">
+          <div class="form-title"><h3>بيانات التسجيل</h3><p>أكمل الحقول المطلوبة لإرسال طلبك.</p></div>
+          <div class="field"><label for="name">الاسم الكامل</label><input id="name" name="name" autocomplete="name" placeholder="اسمك الكامل" required maxlength="100"></div>
+          <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" value="+213" required maxlength="30"></div>
+          <div class="field"><label for="level">المستوى</label><select id="level" name="level" required><option value="">اختر المستوى</option></select></div>
+          <div class="field"><label for="slot">وقت الحصص</label><select id="slot" name="slot" required><option value="">اختر الوقت</option></select></div>
+          <input type="hidden" name="format" value="online">
+          <div class="field"><label for="email">البريد الإلكتروني <small>(اختياري)</small></label><input id="email" name="email" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" maxlength="150"></div>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required> <span>أوافق على التواصل معي وفق <a href="privacy.html">سياسة الخصوصية</a>.</span></label>
+          <button class="button" type="submit">سجّل الآن</button><p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <section id="faq" class="section faq-section">
+      <div class="container faq-grid"><div class="section-heading"><h2>الأسئلة الشائعة</h2></div><div id="faq-list"></div></div>
+    </section>
+  </main>
+  <footer id="contact" class="footer">
+    <div class="container"><h2>اتصل بنا</h2><div id="contact-links"></div><nav class="legal-links" aria-label="معلومات الموقع"><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط والأحكام</a></nav><p>© <span id="year"></span> TaleeQ</p></div>
+  </footer>
+
+  <a class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="راسل TaleeQ عبر واتساب" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 11.8a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4Z"/>
+      <path d="M8.4 7.5c.3-.3.8-.3 1 .1l1 2c.2.3.1.6-.2.9l-.6.6c.7 1.5 1.8 2.6 3.3 3.3l.7-.8c.2-.3.5-.4.8-.2l2 1c.4.2.5.6.3 1-.4.9-1.2 1.4-2.2 1.3-3.8-.5-7.1-3.7-7.6-7.3-.1-.8.5-1.5 1.5-1.9Z"/>
+    </svg>
+  </a>
+  <div class="cody-widget">
+    <aside id="cody-panel" class="cody-panel" aria-label="مساعد TaleeQ" hidden>
+      <div class="cody-panel-head">
+        <img src="assets/images/cody.svg" alt="" width="56" height="56">
+        <div><strong dir="ltr">TaleeQ</strong><p>رفيقك في تعلّم الألمانية</p></div>
+        <button id="cody-close" type="button" aria-label="إغلاق مساعد TaleeQ">×</button>
+      </div>
+      <p>Hallo! كيف يمكنني مساعدتك في التعلّم اليوم؟</p>
+      <div class="cody-word">
+        <span>كلمة للتدرّب</span>
+        <strong id="cody-word" dir="ltr" lang="de"></strong>
+        <span id="cody-translation"></span>
+        <span id="cody-pronunciation" dir="ltr"></span>
+        <p id="cody-example" dir="ltr" lang="de"></p>
+        <button id="cody-next-word" class="text-button" type="button">كلمة أخرى</button>
+      </div>
+      <a class="button" id="cody-placement" href="#placement">اختبر مستواك</a>
+    </aside>
+    <button id="cody-toggle" class="cody-toggle" type="button" aria-expanded="false" aria-controls="cody-panel" aria-label="افتح مساعد TaleeQ">
+      <img src="assets/images/cody.svg" alt="" width="58" height="58">
+      <span class="cody-label" aria-hidden="true">TaleeQ</span>
+    </button>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
+

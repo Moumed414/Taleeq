@@ -1,0 +1,138 @@
+/* Hallmark · theme: custom · genre: atmospheric · hero: Settled */
+/* Critique · Violet space, with a separate light palette for reading. */
+@font-face {
+  font-family: "TaleeQ Arabic"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "TaleeQ Arabic"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "TaleeQ Arabic"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "TaleeQ Arabic"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("/assets/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("/assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --whatsapp-bg: #25d366;
+  --whatsapp-ink: #093b23;
+  color-scheme: dark;
+  --ink: #f6f0ff;
+  --muted: #c1b4da;
+  --subtle: #a596c2;
+  --accent: #7838d8;
+  --accent-dark: #5921aa;
+  --accent-soft: #c99aff;
+  --bright: #a66aff;
+  --paper: #120923;
+  --surface: #1c1035;
+  --panel: #251447;
+  --tint: #321c58;
+  --line: #483269;
+  --glow: #7434db55;
+  --space-core: #53229a;
+  --space-mid: #29134f;
+  --error: #ff9aac;
+  --success: #80e2af;
+  --button-ink: #f6f0ff;
+  --logo-paper: #ffffff;
+  --telc-red: #bd1535;
+  --glass-top: #412371;
+  --glass-bottom: #21113e;
+  --glass-edge: #7451a0;
+  --glass-shadow: #09041570;
+  --font: "TaleeQ Arabic", "Manrope", Tahoma, Arial, sans-serif;
+  --latin: "Manrope", "TaleeQ Arabic", Arial, sans-serif;
+  --space: clamp(3.5rem, 7vw, 7rem);
+  --measure: 1180px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #24133b;
+  --muted: #594a70;
+  --subtle: #695780;
+  --accent: #7130c9;
+  --accent-dark: #54209c;
+  --accent-soft: #6930ad;
+  --bright: #9257d7;
+  --paper: #f5efff;
+  --surface: #ece1ff;
+  --panel: #ffffff;
+  --tint: #e6d6fa;
+  --line: #c9b5e4;
+  --glow: #8850d530;
+  --space-core: #e1c9ff;
+  --space-mid: #eee1ff;
+  --error: #a01c40;
+  --success: #21643d;
+  --glass-top: #f5eaff;
+  --glass-bottom: #e8d9ff;
+  --glass-edge: #bc9ce8;
+  --glass-shadow: #4d218522;
+}
+
+@font-face {
+  font-family: Alexandria;
+  src: url("/assets/fonts/alexandria-arabic-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+:root {
+  --bg: #120923;
+  --bg-alt: #1c1035;
+  --surface: #251447;
+  --border: #483269;
+  --primary: #7838d8;
+  --lilac: #c99aff;
+  --gold: #f5bd59;
+  --text: #f6f0ff;
+  --text-muted: #c1b4da;
+  --paper: var(--bg);
+  --ink: var(--text);
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --panel: var(--surface);
+  --accent: var(--primary);
+  --accent-soft: var(--lilac);
+  --space: clamp(56px, 8vw, 104px);
+  --measure: 1200px;
+  --heading: Alexandria, "TaleeQ Arabic", "Manrope", sans-serif;
+}
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-alt: #f1e9fc;
+  --surface: #ffffff;
+  --border: #d6c2f2;
+  --primary: #6d28d9;
+  --primary-deep: #2a1260;
+  --lilac: #6530ad;
+  --gold: #f5bd59;
+  --text: #1c1035;
+  --text-muted: #4f3d70;
+  --hero-text: #e9ddfb;
+  --owl-circle: #eed7ff;
+  --card-shadow: 0 12px 32px rgba(42, 18, 96, .10);
+  --header-shadow: 0 2px 12px rgba(42, 18, 96, .08);
+  --chip-shadow: 0 5px 16px rgba(42, 18, 96, .22);
+  --panel: var(--surface);
+}
