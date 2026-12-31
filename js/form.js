@@ -46,7 +46,10 @@ export function initForm(config) {
       });
       if (!response.ok) throw new Error('Registration request failed.');
       const result = await response.json();
-      if (!result.ok) throw new Error('Registration could not be saved.');
+      if (!result.ok) {
+        message(result.message || 'تعذر حفظ التسجيل. يرجى المحاولة مرة أخرى.', 'error');
+        return;
+      }
       form.reset();
       const timing = config.responseHours ? `خلال ${config.responseHours} ساعة` : 'قريباً';
       message(`وصلنا طلبك. سنتواصل معك ${timing} لتأكيد التفاصيل.`, 'success');

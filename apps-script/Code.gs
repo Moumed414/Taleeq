@@ -8,32 +8,50 @@ function jsonResult(value) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-// The existing sheet has its column headers on row 5.
-function setupSheet() {
-  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName('التسجيلات');
-  if (!sheet) throw new Error('ورقة التسجيلات غير موجودة');
-  if (!sheet.getRange('J5').getValue()) sheet.getRange('J5').setValue('الموافقة');
+// Read both the Apps Script parameters and URL-encoded form body.
+function readFields(e) {
+  const fields = Object.assign({}, (e && e.parameter) || {});
+  const body = e && e.postData && e.postData.contents;
+  if (body) {
+    body.split('&').forEach(pair => {
+      const separator = pair.indexOf('=');
+      if (separator < 0) return;
+      const decode = value => decodeURIComponent(value.replace(/\+/g, ' '));
+      fields[decode(pair.slice(0, separator))] = decode(pair.slice(separator + 1));
+    });
+  }
+  return fields;
 }
 
 function doPost(e) {
-  const fields = (e && e.parameter) || {};
+  let fields;
+  try {
+    fields = readFields(e);
+  } catch (error) {
+    return jsonResult({ ok: false, message: 'تعذر قراءة بيانات التسجيل.' });
+  }
   const name = String(fields.name || '').trim();
   const phone = String(fields.phone || '').trim();
   const email = String(fields.email || '').trim();
   const level = String(fields.level || '');
   const slot = String(fields.slot || '');
   const format = String(fields.format || '');
-  if (name.length < 2 || name.length > 100 || !/^\+?[\d\s()-]{7,30}$/.test(phone) ||
-      email.length > 150 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
-      !LEVELS.includes(level) || !Object.prototype.hasOwnProperty.call(SLOTS, slot) ||
-      !Object.prototype.hasOwnProperty.call(FORMATS, format) || fields.consent !== 'yes') {
-    return jsonResult({ ok: false, message: 'بيانات التسجيل غير مكتملة.' });
-  }
+  const digits = phone.split('').filter(char => char >= '0' && char <= '9').length;
+  if (name.length < 2 || name.length > 100)
+    return jsonResult({ ok: false, message: 'يرجى التحقق من الاسم.' });
+  if (digits < 7 || digits > 15 || phone.length > 30)
+    return jsonResult({ ok: false, message: 'يرجى التحقق من رقم الهاتف.' });
+  if (email.length > 150 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))
+    return jsonResult({ ok: false, message: 'يرجى التحقق من البريد الإلكتروني.' });
+  if (!LEVELS.includes(level) || !Object.prototype.hasOwnProperty.call(SLOTS, slot) ||
+      !Object.prototype.hasOwnProperty.call(FORMATS, format) || fields.consent !== 'yes')
+    return jsonResult({ ok: false, message: 'يرجى اختيار المستوى والوقت والموافقة على التواصل.' });
+
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(10000);
     const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName('التسجيلات');
-    if (!sheet) throw new Error('ورقة التسجيلات غير موجودة');
+    if (!sheet) throw new Error('Sheet not found');
     const last = sheet.getLastRow();
     const ids = last >= 6 ? sheet.getRange(6, 1, last - 5, 1).getValues().flat() : [];
     const id = ids.reduce((max, value) => Math.max(max, Number(value) || 0), 0) + 1;
@@ -47,10 +65,8 @@ function doPost(e) {
     sheet.getRange(row, 4).setNumberFormat('@');
     return jsonResult({ ok: true });
   } catch (error) {
-    return jsonResult({ ok: false, message: 'تعذر حفظ التسجيل.' });
+    return jsonResult({ ok: false, message: 'تعذر حفظ التسجيل في الجدول. يرجى التواصل معنا.' });
   } finally {
     if (lock.hasLock()) lock.releaseLock();
   }
 }
-
-
