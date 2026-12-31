@@ -97,5 +97,5 @@ export const config = {
     instagram: '',
     facebook: ''
   },
-  scriptUrl: 'https://script.google.com/macros/s/AKfycbxfxRYt7k8XH8XUw-FJ6abvW60oRQlBEIMhwUN62WeICFeEi_m-WOtFXg9WZSuSR-ah6A/exec'
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbzWXL4njTBAjmIcdDZcmjJWD1nh8VuiqmWUC70rfQfqQhGzYOz7t837logSnD7bz7TBbQ/exec'
 };
