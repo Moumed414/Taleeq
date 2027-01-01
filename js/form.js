@@ -1,23 +1,6 @@
 
 export function initForm(config) {
   const form = document.querySelector('#registration-form');
-  // A shared Baserow form can replace the Apps Script form.
-  if (config.baserowFormUrl) {
-    const url = new URL(config.baserowFormUrl);
-    if (url.protocol !== 'https:') throw new Error('Invalid form URL.');
-    const frame = document.createElement('iframe');
-    frame.src = url.href;
-    frame.title = 'نموذج التسجيل في TaleeQ';
-    frame.className = 'baserow-form';
-    frame.loading = 'lazy';
-    const link = document.createElement('a');
-    link.href = url.href;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.textContent = 'افتح نموذج التسجيل في صفحة مستقلة';
-    form.replaceWith(frame, link);
-    return;
-  }
   const status = document.querySelector('#form-status');
   const button = form.querySelector('button[type="submit"]');
   const labels = { name: 'أدخل اسمك الكامل.', phone: 'أدخل رقم هاتف صحيحاً.',
@@ -56,8 +39,10 @@ export function initForm(config) {
     button.textContent = 'جارٍ الإرسال…';
     message('جارٍ إرسال بياناتك…', 'loading');
     try {
-      if (!config.scriptUrl) throw new Error('Registration endpoint is not configured.');
-      const response = await fetch(config.scriptUrl, {
+      const local = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port === '3000';
+      const endpoint = local ? '/api/registrations' : config.scriptUrl;
+      if (!endpoint) throw new Error('Registration endpoint is not configured.');
+      const response = await fetch(endpoint, {
         method: 'POST',
         body: new URLSearchParams(data)
       });

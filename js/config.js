@@ -97,6 +97,5 @@ export const config = {
     instagram: '',
     facebook: ''
   },
-  baserowFormUrl: 'https://baserow.io/form/IWimpRlsKQD5NpRDMs3MlPYL6oawjM7tBIq6os7l1Vo', // Public Baserow form view URL, when available.
   scriptUrl: 'https://script.google.com/macros/s/AKfycbzWXL4njTBAjmIcdDZcmjJWD1nh8VuiqmWUC70rfQfqQhGzYOz7t837logSnD7bz7TBbQ/exec'
 };
