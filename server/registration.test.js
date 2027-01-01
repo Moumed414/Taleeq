@@ -35,6 +35,8 @@ test('registration is stored and status changes appear in admin', async () => {
     assert.equal(patch.status, 200);
     assert.equal((await (await fetch(base + '/api/registrations')).json()).records[0].status, 'مؤكد');
     assert.equal((await fetch(base + '/admin')).status, 200);
+    assert.equal((await fetch(base + '/admin.css')).status, 200);
+    assert.equal((await fetch(base + '/assets/logo/owl-mark.png')).status, 200);
     body.set('consent', '');
     assert.equal((await fetch(base + '/api/registrations', { method: 'POST', body })).status, 400);
   } finally {

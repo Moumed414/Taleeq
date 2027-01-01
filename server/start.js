@@ -6,6 +6,7 @@ import { registrations } from './database.js';
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const adminFile = fileURLToPath(new URL('./admin.html', import.meta.url));
+const adminCss = fileURLToPath(new URL('./admin.css', import.meta.url));
 const statuses = ['جديد', 'تم التواصل', 'مؤكد', 'ملغي'];
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript',
   '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
@@ -48,9 +49,9 @@ createServer(async (req, res) => {
       return json(res, registrations.setStatus(id, status) ? 200 : 404, { ok: true });
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { ok: false });
-    const file = path === '/admin' || path === '/admin/' ? adminFile :
+    const file = path === '/admin.css' ? adminCss : path === '/admin' || path === '/admin/' ? adminFile :
       resolve(root, '.' + (path === '/' ? '/index.html' : path));
-    if (file !== adminFile && !file.startsWith(resolve(root) + sep)) return json(res, 404, { ok: false });
+    if (file !== adminFile && file !== adminCss && !file.startsWith(resolve(root) + sep)) return json(res, 404, { ok: false });
     const content = await readFile(file);
     res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' });
     res.end(req.method === 'HEAD' ? undefined : content);

@@ -4,30 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TaleeQ | إدارة التسجيلات</title>
-  <style>
-    :root{color-scheme:dark;--bg:#140c26;--panel:#24163b;--line:#503b70;--text:#faf5ff;--muted:#c8b8e2;--accent:#8347e8;--gold:#f5bd59}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,Arial,sans-serif}
-    header,main{max-width:1180px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    a{color:var(--muted)}h1,h2,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.6rem)}.muted,small{color:var(--muted)}
-    .brand{font-weight:800;font-size:1.4rem;color:var(--gold)}.intro{margin:16px 0 24px}
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
-    .card,section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
-    .card strong{display:block;font-size:2rem}.tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-    input,select,button{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--text)}
-    button{cursor:pointer;background:var(--accent);border-color:var(--accent);font-weight:600}button:disabled{opacity:.6;cursor:wait}
-    input{flex:1;min-width:150px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}
-    th,td{padding:12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.9rem}
-    .notice{margin-top:12px;color:var(--gold)}[hidden]{display:none!important}
-    @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}header,main{padding:14px}section{padding:12px}}
-  </style>
+  <link rel="stylesheet" href="/admin.css">
 </head>
 <body>
-  <header><span class="brand">TaleeQ · Admin</span><a href="/">العودة للموقع</a></header>
-  <main>
-    <div class="intro"><h1>إدارة طلبات التسجيل</h1><p class="muted">تابع الطلبات وحدث حالة التواصل مع الطلاب.</p></div>
+  <aside class="sidebar">
+    <a class="brand" href="/admin"><img src="/assets/logo/owl-mark.png" alt=""><span dir="ltr">TaleeQ<small>لوحة المدرسة</small></span></a>
+    <div class="nav-label">مساحة الإدارة</div>
+    <nav aria-label="التنقل">
+      <a class="current" href="#overview"><span>◫</span> نظرة عامة</a>
+      <a href="#requests"><span>▤</span> طلبات التسجيل</a>
+      <a href="#distribution"><span>▥</span> توزيع المستويات</a>
+      <a href="/"><span>↗</span> موقع TaleeQ</a>
+    </nav>
+    <div class="side-note"><strong>TaleeQ School</strong><small>إدارة التسجيلات</small></div>
+  </aside>
+  <main id="overview">
+    <header class="topbar"><span>لوحة المدرسة <b> / </b> نظرة عامة</span><a class="website-link" href="/">زيارة الموقع ↗</a></header>
+    <div class="intro"><span class="eyebrow">TALEEQ · ADMIN</span><h1>إدارة طلبات التسجيل</h1><p class="muted">تابع الطلبات الواردة من نموذج الموقع وحدث حالة التواصل مع الطلاب.</p></div>
     <div class="stats" id="stats"></div>
-    <section>
-      <h2>طلبات التسجيل</h2>
+    <section id="distribution" class="distribution">
+      <div class="section-heading"><div><h2>توزيع المستويات</h2><p class="muted">عدد الطلبات حسب المستوى المختار</p></div></div>
+      <div id="level-chart" class="level-chart"></div>
+    </section>
+    <section id="requests">
+      <div class="section-heading"><div><h2>طلبات التسجيل</h2><p class="muted">ابحث في الطلبات وراجع التفاصيل والحالة.</p></div><span class="live"><i></i> متصل بالموقع المحلي</span></div>
       <div class="tools">
         <input id="search" type="search" placeholder="ابحث بالاسم أو الهاتف" aria-label="بحث">
         <select id="level" aria-label="المستوى"><option value="">كل المستويات</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option value="unsure">لا أعرف</option></select>
@@ -49,12 +49,24 @@
         (!$('level').value || r.level === $('level').value) && (!$('status').value || r.status === $('status').value));
     }
     function render() {
+      $('notice').textContent='';
       $('stats').replaceChildren();
       for (const [label, value] of [['كل الطلبات',records.length],['جديد',records.filter(r=>r.status==='جديد').length],
         ['تم التواصل',records.filter(r=>r.status==='تم التواصل').length],['مؤكد',records.filter(r=>r.status==='مؤكد').length]]) {
         const card=document.createElement('div'); card.className='card';
         const title=document.createElement('span'); title.textContent=label;
         const count=document.createElement('strong'); count.textContent=value; card.append(title,count); $('stats').append(card);
+      }
+      $('level-chart').replaceChildren();
+      for (const level of ['A1','A2','B1','B2','unsure']) {
+        const count=records.filter(r=>r.level===level).length;
+        const item=document.createElement('div'); item.className='level-item';
+        const label=document.createElement('span'); label.textContent=level==='unsure'?'غير محدد':level;
+        const track=document.createElement('div'); track.className='track';
+        const bar=document.createElement('i'); bar.style.width=(records.length?count/records.length*100:0)+'%';
+        track.append(bar);
+        const total=document.createElement('b'); total.textContent=count;
+        item.append(label,track,total); $('level-chart').append(item);
       }
       $('rows').replaceChildren();
       for (const r of filtered()) {
@@ -94,7 +106,13 @@
       const a=document.createElement('a'); a.href=url; a.download='taleeq-registrations.csv'; a.click(); URL.revokeObjectURL(url);
     }
     $('search').oninput=render; $('level').onchange=render; $('status').onchange=render;
+    document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('nav a').forEach(item => item.classList.toggle('current', item === link));
+      });
+    });
     $('refresh').onclick=load; $('export').onclick=exportCsv; load();
+    setInterval(()=>{ if (!document.hidden && !document.querySelector('select:focus')) void load(); }, 15000);
   </script>
 </body>
 </html>
