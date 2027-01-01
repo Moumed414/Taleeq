@@ -1,11 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, readFile } from 'node:fs/promises';
+import { Script } from 'node:vm';
 import { tmpdir } from 'node:os';
 import { join, basename } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { once } from 'node:events';
+
+test('dashboard script parses', async () => {
+  const html = await readFile(new URL('./admin.html', import.meta.url), 'utf8');
+  const start = html.indexOf('<script type="module">') + '<script type="module">'.length;
+  const end = html.indexOf('</script>', start);
+  assert.ok(start > 0 && end > start);
+  assert.doesNotThrow(() => new Script(html.slice(start, end)));
+});
 
 test('registration is stored and status changes appear in admin', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'taleeq-test-'));

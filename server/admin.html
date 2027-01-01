@@ -28,21 +28,42 @@
     </section>
     <section id="requests">
       <div class="section-heading"><div><h2>طلبات التسجيل</h2><p class="muted">ابحث في الطلبات وراجع التفاصيل والحالة.</p></div><span class="live"><i></i> متصل بالموقع المحلي</span></div>
+      <p class="muted sync-time" id="sync-time"></p>
+      <p class="new-alert" id="new-alert" role="status" hidden></p>
       <div class="tools">
         <input id="search" type="search" placeholder="ابحث بالاسم أو الهاتف" aria-label="بحث">
         <select id="level" aria-label="المستوى"><option value="">كل المستويات</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option value="unsure">لا أعرف</option></select>
         <select id="status" aria-label="الحالة"><option value="">كل الحالات</option><option>جديد</option><option>تم التواصل</option><option>مؤكد</option><option>ملغي</option></select>
         <button id="refresh">تحديث</button><button id="export">تصدير CSV</button>
       </div>
-      <div class="scroll"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>البريد</th><th>المستوى</th><th>الفترة</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>البريد</th><th>المستوى</th><th>الفترة</th><th>التاريخ</th><th>الحالة</th><th>التفاصيل</th></tr></thead><tbody id="rows"></tbody></table></div>
       <p class="notice" id="notice" role="status"></p>
     </section>
   </main>
+  <dialog id="details" aria-labelledby="details-title">
+    <div class="section-heading"><h2 id="details-title">تفاصيل الطلب</h2><button id="close-details" type="button">إغلاق</button></div>
+    <dl id="details-list" class="details-list"></dl>
+  </dialog>
   <script type="module">
     const $ = id => document.getElementById(id);
     const states = ['جديد','تم التواصل','مؤكد','ملغي'];
     const slots = { morning:'09:00 – 11:00', late:'20:30 – 22:30' };
-    let records = [];
+    let records = [], loaded = false, loading = false;
+    function dateLabel(value) {
+      const date=new Date(value.replace(' ','T')+'Z');
+      return Number.isNaN(date.getTime()) ? value : date.toLocaleString('ar-DZ');
+    }
+    function showDetails(record) {
+      $('details-list').replaceChildren();
+      for (const [label,value] of [['رقم الطلب',record.id],['الاسم',record.name],['الهاتف',record.phone],
+        ['البريد الإلكتروني',record.email || '—'],['المستوى',record.level==='unsure'?'غير محدد':record.level],
+        ['الفترة',slots[record.slot] || record.slot],['التاريخ',dateLabel(record.created_at)],['الحالة',record.status]]) {
+        const term=document.createElement('dt'), description=document.createElement('dd');
+        term.textContent=label; description.textContent=value; $('details-list').append(term,description);
+      }
+      $('details').showModal();
+    }
+    $('close-details').onclick=()=>$('details').close();
     function filtered() {
       const q = $('search').value.trim().toLowerCase();
       return records.filter(r => (!q || (r.name+' '+r.phone+' '+r.email).toLowerCase().includes(q)) &&
@@ -71,7 +92,7 @@
       $('rows').replaceChildren();
       for (const r of filtered()) {
         const row=document.createElement('tr');
-        for (const value of [r.name,r.phone,r.email || '—',r.level,slots[r.slot] || r.slot,r.created_at]) {
+        for (const value of [r.name,r.phone,r.email || '—',r.level,slots[r.slot] || r.slot,dateLabel(r.created_at)]) {
           const cell=document.createElement('td'); cell.textContent=value; row.append(cell);
         }
         const cell=document.createElement('td'), select=document.createElement('select');
@@ -87,16 +108,31 @@
           } catch { select.value=r.status; $('notice').textContent='تعذر حفظ الحالة.'; }
           finally { select.disabled=false; }
         };
-        cell.append(select); row.append(cell); $('rows').append(row);
+        cell.append(select); row.append(cell);
+        const action=document.createElement('td'), detail=document.createElement('button');
+        detail.type='button'; detail.className='detail-button'; detail.textContent='عرض';
+        detail.setAttribute('aria-label','تفاصيل '+r.name); detail.onclick=()=>showDetails(r);
+        action.append(detail); row.append(action); $('rows').append(row);
       }
       if(!filtered().length) $('notice').textContent='لا توجد طلبات مطابقة.';
     }
     async function load() {
+      if (loading) return;
+      loading=true;
       try {
         const response=await fetch('/api/registrations',{cache:'no-store'});
         if(!response.ok) throw new Error();
-        records=(await response.json()).records; $('notice').textContent=''; render();
+        const next=(await response.json()).records;
+        const known=new Set(records.map(r=>r.id));
+        const incoming=loaded ? next.filter(r=>!known.has(r.id)).length : 0;
+        if (incoming) {
+          $('new-alert').textContent='وصلت طلبات تسجيل جديدة · '+incoming;
+          $('new-alert').hidden=false;
+        }
+        records=next; loaded=true; render();
+        $('sync-time').textContent='آخر تحديث · '+new Date().toLocaleTimeString('ar-DZ');
       } catch { $('notice').textContent='تعذر تحميل الطلبات.'; }
+      finally { loading=false; }
     }
     function exportCsv() {
       const quote=v=>'"'+String(v ?? '').replaceAll('"','""')+'"';
@@ -112,7 +148,7 @@
       });
     });
     $('refresh').onclick=load; $('export').onclick=exportCsv; load();
-    setInterval(()=>{ if (!document.hidden && !document.querySelector('select:focus')) void load(); }, 15000);
+    setInterval(()=>{ if (!document.hidden && !$('details').open && !document.querySelector('select:focus')) void load(); }, 15000);
   </script>
 </body>
 </html>
