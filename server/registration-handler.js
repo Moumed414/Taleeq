@@ -12,7 +12,9 @@ export function createRegistrationHandler(store) {
       if (!record) return reply(400, { ok: false, message: 'يرجى التحقق من بيانات التسجيل.' });
       await store.add(record);
       return reply(201, { ok: true });
-    } catch {
+    } catch (error) {
+      // Log only the error code, without registration details or connection strings.
+      console.error('Registration storage failed:', error?.code || 'unknown');
       return reply(503, { ok: false, message: 'تعذر حفظ التسجيل. يرجى المحاولة لاحقاً.' });
     }
   };

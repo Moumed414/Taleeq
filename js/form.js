@@ -55,9 +55,8 @@ export function initForm(config) {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encodeRegistration(data)
       });
-      if (!response.ok) throw new Error('Registration request failed.');
       const result = await response.json();
-      if (!result.ok) {
+      if (!response.ok || !result.ok) {
         message(result.message || 'تعذر حفظ التسجيل. يرجى المحاولة مرة أخرى.', 'error');
         return;
       }

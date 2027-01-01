@@ -2,7 +2,7 @@ import pg from 'pg';
 
 // The server reads the connection string from its environment.
 export function createSupabaseStore(connectionString) {
-  const pool = new pg.Pool({ connectionString });
+  const pool = new pg.Pool({ connectionString, max: 1, connectionTimeoutMillis: 10000 });
   return {
     async add(record) {
       const result = await pool.query(
