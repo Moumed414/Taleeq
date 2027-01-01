@@ -49,8 +49,7 @@ export function initForm(config) {
     message('جارٍ إرسال بياناتك…', 'loading');
     try {
       const local = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port === '3000';
-      const endpoint = local ? '/api/registrations' : config.scriptUrl;
-      if (!endpoint) throw new Error('Registration endpoint is not configured.');
+      const endpoint = local ? '/api/registrations' : '/.netlify/functions/registrations';
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

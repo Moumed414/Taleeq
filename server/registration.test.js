@@ -23,7 +23,7 @@ test('registration is stored and status changes appear in admin', async () => {
   const port = portFinder.address().port;
   await new Promise(resolve => portFinder.close(resolve));
   const child = spawn(process.execPath, ['server/start.js'], {
-    env: { ...process.env, PORT: String(port), TALEEQ_DATA_DIR: directory },
+    env: { ...process.env, DATABASE_URL: '', PORT: String(port), TALEEQ_DATA_DIR: directory },
     stdio: ['ignore', 'pipe', 'pipe']
   });
   child.stderr.pipe(process.stderr);

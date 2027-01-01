@@ -50,7 +50,7 @@
     const slots = { morning:'09:00 – 11:00', late:'20:30 – 22:30' };
     let records = [], loaded = false, loading = false;
     function dateLabel(value) {
-      const date=new Date(value.replace(' ','T')+'Z');
+      const date=new Date(value.includes('T') ? value : value.replace(' ','T')+'Z');
       return Number.isNaN(date.getTime()) ? value : date.toLocaleString('ar-DZ');
     }
     function showDetails(record) {

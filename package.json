@@ -5,11 +5,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "start": "node server/start.js",
-    "test": "node --test server/registration.test.js",
+    "start": "node --env-file-if-exists=.env server/start.js",
+    "test": "node --test server/*.test.js",
     "preview": "vite preview"
   },
   "dependencies": {
+    "pg": "8.23.1",
     "three": "^0.188.0"
   },
   "devDependencies": {
