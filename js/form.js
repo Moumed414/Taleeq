@@ -1,4 +1,13 @@
 
+// Keep the field names and encoding consistent with the registration receiver.
+export function encodeRegistration(data) {
+  const fields = new URLSearchParams();
+  for (const key of ['name', 'phone', 'email', 'level', 'slot', 'format', 'consent']) {
+    fields.set(key, String(data.get(key) || '').trim());
+  }
+  return fields.toString();
+}
+
 export function initForm(config) {
   const form = document.querySelector('#registration-form');
   const status = document.querySelector('#form-status');
@@ -44,7 +53,8 @@ export function initForm(config) {
       if (!endpoint) throw new Error('Registration endpoint is not configured.');
       const response = await fetch(endpoint, {
         method: 'POST',
-        body: new URLSearchParams(data)
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodeRegistration(data)
       });
       if (!response.ok) throw new Error('Registration request failed.');
       const result = await response.json();
