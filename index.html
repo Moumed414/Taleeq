@@ -109,8 +109,8 @@
           <ol class="steps"><li>املأ نموذج التسجيل</li><li>نتصل بك لتأكيد التفاصيل</li><li>ابدأ دورتك التعليمية</li></ol>
           <a class="button secondary whatsapp-link" hidden>راسلنا عبر واتساب</a>
         </div>
-        <form id="registration-form" class="form-card">
-          <div class="form-title"><h3>بيانات التسجيل</h3><p>أكمل الحقول المطلوبة لإرسال طلبك.</p></div>
+        <form id="registration-form" class="form-card" aria-labelledby="registration-title">
+          <div class="form-title"><h3 id="registration-title">التسجيل في TaleeQ</h3><p>أكمل بياناتك لاختيار المستوى ووقت الحصص.</p></div>
           <div class="field"><label for="name">الاسم الكامل</label><input id="name" name="name" autocomplete="name" placeholder="اسمك الكامل" required maxlength="100"></div>
           <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" value="+213" required maxlength="30"></div>
           <div class="field"><label for="level">المستوى</label><select id="level" name="level" required><option value="">اختر المستوى</option></select></div>
