@@ -29,3 +29,7 @@ A reusable Apps Script source is included in `apps-script/Code.gs`. To deploy a 
 ## Edit school details
 
 Update levels, schedules, contact links and the registration endpoint in `js/config.js`. Images and 3D models are under `public/`. Replace the placeholder address and add verified social links before publishing. Review the privacy and terms pages for your actual school policies.
+
+## Optional Baserow registration form
+
+Create a Form view in the Baserow registrations table and copy its shared form URL. Set `baserowFormUrl` in `js/config.js` to that URL and redeploy. The website embeds the form and offers a separate opening link. Leave it empty to keep the Apps Script form. See https://baserow.io/user-docs/guide-to-creating-forms-in-baserow .

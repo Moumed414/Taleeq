@@ -93,3 +93,5 @@ details p { color: var(--muted); margin-top: 8px; }
 .cody-word strong { color: var(--accent-soft); font: 700 1.3rem var(--latin); text-align: right; }
 .cody-word p[dir=ltr] { text-align: right; font-family: var(--latin); }
 .text-button { justify-self: start; border: 0; background: transparent; color: var(--accent-soft); padding: 4px 0; text-decoration: underline; }
+
+.baserow-form { width: 100%; min-height: 760px; border: 0; border-radius: var(--radius); background: var(--surface); }
